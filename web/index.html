@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Банкомат — Kudryavtsev BANK</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="atm">
+    <h1>🏦 KUDRYAVTSEV BANK</h1>
+
+    <!-- Вхід -->
+    <section id="login-screen" class="screen">
+      <h2>ВІТАЄМО В БАНКОМАТІ</h2>
+      <form id="login-form">
+        <label>Номер картки
+          <input id="login-card" inputmode="numeric" maxlength="19" placeholder="4444-3333-2222-1111" required>
+        </label>
+        <label>PIN-код
+          <input id="login-pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" required>
+        </label>
+        <button type="submit" class="primary">✔ УВІЙТИ</button>
+      </form>
+      <button id="show-register" class="link">➕ Новий клієнт</button>
+
+      <form id="register-form" class="hidden">
+        <h3>Реєстрація клієнта</h3>
+        <label>ПІБ <input id="reg-name" placeholder="Іван Петренко" required></label>
+        <label>PIN (4 цифри) <input id="reg-pin" type="password" inputmode="numeric" maxlength="4" required></label>
+        <label>Початковий депозит, грн <input id="reg-balance" type="number" min="0" step="0.01" value="0"></label>
+        <button type="submit" class="primary">Зареєструвати</button>
+      </form>
+    </section>
+
+    <!-- Кабінет клієнта -->
+    <section id="account-screen" class="screen hidden">
+      <h2>ОСОБИСТИЙ КАБІНЕТ: <span id="user-name"></span></h2>
+      <p class="balance">Баланс: <strong id="user-balance">0.00</strong> UAH</p>
+
+      <div class="actions">
+        <button data-op="balance">💳 Баланс</button>
+        <button data-op="withdraw">💵 Зняти</button>
+        <button data-op="deposit">📥 Поповнити</button>
+        <button data-op="transfer">💸 Переказ</button>
+        <button data-op="history">📄 Історія</button>
+      </div>
+
+      <form id="op-form" class="hidden">
+        <label id="target-wrap" class="hidden">Картка отримувача
+          <input id="op-target" inputmode="numeric" maxlength="19" placeholder="7777-7777-7777-7777">
+        </label>
+        <label>Сума, грн <input id="op-amount" type="number" min="0.01" step="0.01" required></label>
+        <button type="submit" class="primary">✔ ПІДТВЕРДИТИ</button>
+      </form>
+
+      <ul id="history" class="hidden"></ul>
+      <button class="logout">🚪 ЗАВЕРШИТИ РОБОТУ</button>
+    </section>
+
+    <!-- Адмін -->
+    <section id="admin-screen" class="screen hidden">
+      <h2>АДМІНІСТРАТИВНА ПАНЕЛЬ</h2>
+      <div id="admin-stats" class="stats"></div>
+      <form id="unblock-form">
+        <label>Картка для розблокування
+          <input id="unblock-card" inputmode="numeric" maxlength="19" required>
+        </label>
+        <button type="submit" class="primary">🔓 РОЗБЛОКУВАТИ</button>
+      </form>
+      <button class="logout">🚪 ЗАВЕРШИТИ РОБОТУ</button>
+    </section>
+
+    <p id="status" role="status"></p>
+
+    <footer>СЛУЖБА ПІДТРИМКИ · 0 800 500 000 · Безкоштовно по Україні</footer>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

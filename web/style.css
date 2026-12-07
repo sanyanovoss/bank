@@ -1,0 +1,78 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #121820;
+  color: #e8eef4;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.atm {
+  width: min(520px, 94vw);
+  background: #081826;
+  border: 1px solid #1f3a52;
+  border-radius: 14px;
+  padding: 28px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .45);
+}
+
+h1 { margin: 0 0 18px; text-align: center; color: #80d8ff; font-size: 1.5rem; }
+h2 { font-size: 1rem; letter-spacing: .04em; margin: 0 0 16px; }
+h3 { font-size: .95rem; margin: 18px 0 10px; }
+
+label { display: block; margin-bottom: 12px; font-size: .85rem; font-weight: 600; }
+
+input {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  padding: 10px 12px;
+  font: 600 1rem Consolas, monospace;
+  border: 1px solid #2c4a63;
+  border-radius: 8px;
+  background: #e0f7fa;
+  color: #004d40;
+}
+
+button {
+  cursor: pointer;
+  padding: 10px 14px;
+  font-weight: 600;
+  font-size: .9rem;
+  border: 1px solid #2c4a63;
+  border-radius: 8px;
+  background: #16324a;
+  color: #e8eef4;
+}
+button:hover { background: #1e4566; }
+button:disabled { opacity: .5; cursor: wait; }
+
+.primary { width: 100%; background: #00897b; border-color: #00897b; }
+.primary:hover { background: #00a08f; }
+
+.link { background: none; border: none; color: #80d8ff; padding: 10px 0; }
+
+.actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+
+.balance { font-size: 1.2rem; margin: 0 0 16px; }
+.balance strong { color: #69f0ae; }
+
+.stats { white-space: pre-line; line-height: 1.6; margin-bottom: 16px; }
+
+.logout { width: 100%; margin-top: 16px; background: #4a1c1c; border-color: #6d2a2a; }
+.logout:hover { background: #5e2424; }
+
+#history { list-style: none; padding: 0; margin: 0; }
+#history li { padding: 8px 0; border-bottom: 1px solid #1f3a52; font-family: Consolas, monospace; }
+
+#status { min-height: 1.4em; margin: 16px 0 0; text-align: center; font-weight: 600; }
+#status.ok { color: #69f0ae; }
+#status.err { color: #ff8a80; }
+#status.info { color: #80d8ff; }
+
+footer { margin-top: 18px; text-align: center; font-size: .75rem; color: #6f8aa1; }
+
+.hidden { display: none !important; }
